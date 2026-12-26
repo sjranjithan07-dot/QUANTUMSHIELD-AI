@@ -17,3 +17,10 @@ results/*.json
 Thumbs.db
 .vscode/
 .idea/
+
+# Website
+frontend/node_modules/
+frontend/dist/
+backend/quantumshield.db
+backend/report.pdf
+__pycache__/

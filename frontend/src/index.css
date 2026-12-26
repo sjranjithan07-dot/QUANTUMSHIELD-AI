@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #080d1a;
+  --color-panel: #101a2e;
+  --color-panel2: #16233f;
+  --color-line: #1e2d4d;
+  --color-quantum: #22d3ee;
+  --color-primary: #2563eb;
+  --color-ok: #10b981;
+  --color-warn: #f59e0b;
+  --color-bad: #ef4444;
+  --color-ink: #f8fafc;
+  --color-mute: #94a3b8;
+}
+
+html { scroll-behavior: smooth; }
+body { background: #080d1a; color: #f8fafc; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0b1220; }
+::-webkit-scrollbar-thumb { background: #1e2d4d; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #2563eb; }
+
+@keyframes float-particle {
+  0%, 100% { transform: translateY(0) translateX(0); opacity: 0.15; }
+  50% { transform: translateY(-24px) translateX(12px); opacity: 0.6; }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 18px rgba(34, 211, 238, 0.25); }
+  50% { box-shadow: 0 0 42px rgba(34, 211, 238, 0.55); }
+}
+@keyframes dash-flow {
+  to { stroke-dashoffset: -24; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+
+.animate-fade-up { animation: fade-up 0.5s ease both; }
+.particle {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #22d3ee 0%, transparent 70%);
+  animation: float-particle var(--dur, 9s) ease-in-out infinite;
+  pointer-events: none;
+}
+.glow-card { animation: pulse-glow 3.2s ease-in-out infinite; }
+.flow-line {
+  stroke-dasharray: 6 6;
+  animation: dash-flow 1.2s linear infinite;
+}
+.spin-slow { animation: spin-slow 14s linear infinite; }

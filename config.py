@@ -21,4 +21,7 @@ class Config:
     eve_intercept_probability: float = 1.0  # Fraction of qubits Eve intercepts
     shots: int = 1
     qber_safe_threshold: float = QBER_SAFE_THRESHOLD
+    # Classical bit-flip noise applied to Bob's measurement outcomes
+    # (simple noise model for the "Noisy channel" experiment option).
+    noise_probability: float = 0.0
     results_dir: Path = field(default_factory=lambda: RESULTS_DIR)

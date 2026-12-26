@@ -88,6 +88,11 @@ def run_bb84(config: Config, with_eve: bool) -> SimulationResult:
     bob_bases = generate_bases(n, rng)
     bob_bits = measure_states(channel_circuit, bob_bases, simulator, seed=config.seed)
 
+    # Optional classical bit-flip noise on Bob's outcomes (noisy-channel model).
+    if config.noise_probability > 0:
+        flips = rng.random(n) < config.noise_probability
+        bob_bits = [b ^ int(f) for b, f in zip(bob_bits, flips)]
+
     # Steps 7-9: sifting, QBER, security analysis.
     sifted_alice, sifted_bob, kept = sift_keys(alice_bits, alice_bases, bob_bits, bob_bases)
     qber = calculate_qber(sifted_alice, sifted_bob)

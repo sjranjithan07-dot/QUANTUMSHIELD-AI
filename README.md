@@ -50,6 +50,31 @@ streamlit run dashboard/app.py
 pytest tests/
 ```
 
+## Website (full-stack)
+
+An 8-page React + FastAPI platform lives alongside the Python engine:
+
+- `frontend/` — React 19 + TypeScript + Tailwind CSS v4 + Framer Motion + Recharts
+  (Landing, Learn, Key Generator, Simulator, Eve Detection, Circuit Explorer,
+  Experiment Lab, Reports)
+- `backend/` — FastAPI + SQLite; wraps the repo-root Qiskit engine, persists
+  every experiment, serves PDF/CSV exports
+
+```bash
+# Terminal 1 — backend (port 8001)
+cd backend
+pip install -r requirements.txt
+python -m uvicorn app.main:app --port 8001
+
+# Terminal 2 — frontend (port 5173, proxies /api → 8001)
+cd frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:5173 — every number shown comes from real Qiskit Aer
+simulations via the API.
+
 ## Project structure
 
 ```
@@ -60,7 +85,9 @@ QuantumShield-AI/
 ├── security/               # Eve simulator, key sifting, QBER, security analysis
 ├── simulation/             # normal / intercepted runners
 ├── visualization/          # charts, circuit visualizer, PDF report
-├── dashboard/              # Streamlit app (app.py, components.py, styles.py)
+├── dashboard/              # Streamlit UI (alternative interface)
+├── frontend/               # React website (8 pages)
+├── backend/                # FastAPI + SQLite API for the website
 ├── results/                # generated JSON / PNG / PDF artifacts
 ├── tests/                  # pytest suite
 └── docs/                   # architecture, methodology, references
